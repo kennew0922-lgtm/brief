@@ -108,7 +108,6 @@
             object-fit: contain;
         }
 
-
         .video-frame-container {
             position: relative;
             width: 100%;
@@ -129,160 +128,175 @@
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-thumb { background: #345485; }
 
- /* SAO風のコンテナ枠設定 */
-.sao-video-container {
-    position: relative;
-    width: 378px;
-    height: 543px;
-    margin: 0 auto;
-    padding: 6px; /* 内側の黒い隙間（SAOの二重枠っぽさ） */
-    background: rgba(0, 0, 0, 0.6); /* 半透明のダーク背景 */
-    border: 2px solid #ff7700; /* SAOといえば情熱的なオレンジ、またはサイバーな淡い光 */
-    box-shadow: 0 0 15px rgba(255, 119, 0, 0.4), inset 0 0 10px rgba(255, 119, 0, 0.3);
-    border-radius: 4px;
-    overflow: hidden;
-    box-sizing: border-box;
-}
+        /* SAO風のコンテナ枠設定 */
+        .sao-video-container {
+            position: relative;
+            width: 378px;
+            height: 543px;
+            margin: 0 auto;
+            padding: 6px; /* 内側の黒い隙間（SAOの二重枠っぽさ） */
+            background: rgba(0, 0, 0, 0.6); /* 半透明のダーク背景 */
+            border: 2px solid #ff7700;
+            box-shadow: 0 0 15px rgba(255, 119, 0, 0.4), inset 0 0 10px rgba(255, 119, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            box-sizing: border-box;
+            cursor: pointer; /* ✨ ボタンとして押せるカーソル */
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
 
+        /* ホバー時にほんのりサイバーに光る演出 */
+        .sao-video-container:hover {
+            border-color: #00f2fe;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6), inset 0 0 12px rgba(0, 242, 254, 0.3);
+        }
 
-/* 四隅の近未来UI風コーナーデコレーション */
-.sao-corner {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    border: 3px solid #ffffff; /* 輝く角のアクセント */
-    z-index: 10;
-}
-.sao-corner.tl { top: 0; left: 0; border-right: none; border-bottom: none; }
-.sao-corner.tr { top: 0; right: 0; border-left: none; border-bottom: none; }
-.sao-corner.bl { bottom: 0; left: 0; border-right: none; border-top: none; }
-.sao-corner.br { bottom: 0; right: 0; border-left: none; border-top: none; }
+        /* 四隅の近未来UI風コーナーデコレーション */
+        .sao-corner {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border: 3px solid #ffffff;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .sao-corner.tl { top: 0; left: 0; border-right: none; border-bottom: none; }
+        .sao-corner.tr { top: 0; right: 0; border-left: none; border-bottom: none; }
+        .sao-corner.bl { bottom: 0; left: 0; border-right: none; border-top: none; }
+        .sao-corner.br { bottom: 0; right: 0; border-left: none; border-top: none; }
 
-/* 画面を走る、うっすらとしたゴールド・オレンジ風スキャンライン 
-.sao-scanline {
-    position: absolute;
-    top: 0; left: 0; 
-    width: 100%; height: 100%;
-     
-    background: 
-        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
-        linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1), rgba(218, 165, 32, 0.2));
-    
-    background-size: 100% 4px, 6px 100%;
-    pointer-events: none;
-    
-    z-index: 20 !important; 
-    opacity: 0.6; 
-}*/
+        /* 画像＆動画共通の表示スタイル */
+        .sao-movie-content {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            pointer-events: none; /* クリック判定は親のコンテナに任せる */
+        }
 
-/* ついでに画像がscanlineを隠さないようにタグを調整 */
-.sao-movie-content {
-    display: block;
-    width: 100%;
-    height: 100%;
-    position: relative;
-    z-index: 1; /* scanlineより下にする */
-}
+        /* 左上に浮かぶUI風のステータスタグ */
+        .sao-tag {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            background: #ff7700;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 2px;
+            letter-spacing: 1px;
+            z-index: 6;
+            box-shadow: 0 0 5px rgba(255, 119, 0, 0.8);
+            pointer-events: none;
+        }
 
-
-/* 左上に浮かぶUI風のステータスタグ */
-.sao-tag {
-    position: absolute;
-    top: 10px;
-    left: 15px;
-    background: #ff7700;
-    color: #ffffff;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 2px 6px;
-    border-radius: 2px;
-    letter-spacing: 1px;
-    z-index: 6;
-    box-shadow: 0 0 5px rgba(255, 119, 0, 0.8);
-}
-
-/* aタグ化しても崩れないようにするための魔法 */
-.sao-link-box {
-    display: block;        /* インライン要素をブロック化 */
-    text-decoration: none; /* 下線を消す */
-    color: inherit;        /* 色を継承 */
-    transition: transform 0.3s;
-}
-
-/*.sao-link-box:hover {
-    transform: scale(1.02); 
-    border-color: #ffaa00;  
-}*/
-
-/* 念のため画像もリンクに合わせて整理 */
-.sao-link-box .sao-movie-content {
-    pointer-events: none; /* クリック判定を親のaタグに任せる */
-}
-
+        .sao-link-box {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s;
+        }
     </style>
 
-        <!-- 1. 音源の配置（IDをユニークにする） -->
+    <!-- 1. 音源の配置（IDをユニークにする） -->
     <audio id="magic" preload="auto">
-    <source src="https://socrarius-tool.com/launcher/magic22.mp3" type="audio/mp3">
+        <source src="https://socrarius-tool.com/launcher/magic22.mp3" type="audio/mp3">
     </audio>
     <audio id="click" preload="auto">
-    <source src="https://socrarius-tool.com/launcher/magic20.mp3" type="audio/mp3">
+        <source src="https://socrarius-tool.com/launcher/magic20.mp3" type="audio/mp3">
     </audio>
     <audio id="button" preload="auto">
-    <source src="https://socrarius-tool.com/launcher/button.mp3" type="audio/mp3">
+        <source src="https://socrarius-tool.com/launcher/button.mp3" type="audio/mp3">
     </audio>
     <audio id="special" preload="auto">
-    <source src="https://socrarius-tool.com/launcher/magic23.mp3" type="audio/mp3">
+        <source src="https://socrarius-tool.com/launcher/magic23.mp3" type="audio/mp3">
     </audio>
     <audio id="shine" preload="auto">
-    <source src="https://socrarius-tool.com/launcher/magic25.mp3" type="audio/mp3">
+        <source src="https://socrarius-tool.com/launcher/magic25.mp3" type="audio/mp3">
     </audio>
 
 </head>
 <body>
 
-
     <div class="section-title">HEALING MAGIC</div>
 
-    <a href="https://socrarius-tool.com/ColorBanana/" 
-   target="_blank" rel="noopener" 
-   class="sao-video-container sao-link-box play-sound" data-sound="shine">
-    
-    <div class="sao-corner tl"></div>
-    <div class="sao-corner tr"></div>
-    <div class="sao-corner bl"></div>
-    <div class="sao-corner br"></div>
-    <div class="sao-scanline"></div>
-    <img src="https://socrarius-tool.com/brief/brief0.png" class="sao-movie-content">  
-</a>
-<br>
+    <!-- ✨ brief0.png 自体がボタン！クリックで brief1〜5.mp4 をランダム再生 -->
+    <div id="healing-trigger-box" class="sao-video-container" data-sound="shine" title="クリックでヒーリング瞑想を開始（15秒）">
+        <div class="sao-corner tl"></div>
+        <div class="sao-corner tr"></div>
+        <div class="sao-corner bl"></div>
+        <div class="sao-corner br"></div>
+        <div class="sao-scanline"></div>
 
+        <!-- 待機時の表紙画像 -->
+        <img id="brief-cover-img" src="https://socrarius-tool.com/brief/brief0.png" class="sao-movie-content" alt="Take a brief moment to restore.">
 
-    
+        <!-- 再生用の動画プレイヤー（最初は非表示） -->
+        <video id="brief-video-player" class="sao-movie-content" playsinline preload="none" style="display: none;"></video>
+    </div>
+    <br>
+
     <script>
-// 🌸 動画切り替え魔法（キャッシュ回避＆自動再生パラメータ付き）
-function changeVideo(videoId) {
-    const videoIframe = document.getElementById('main-video');
-    // パラメータを後ろにつけてYouTube側のキャッシュを強制クリア！
-    videoIframe.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0";
-    console.log("動画を切り替えました: " + videoId);
-}
+        // 🌸 15秒ヒーリング動画ランダム再生システム（brief1.mp4 〜 brief5.mp4）
+        const healingBox = document.getElementById('healing-trigger-box');
+        const coverImg = document.getElementById('brief-cover-img');
+        const videoPlayer = document.getElementById('brief-video-player');
 
-     //3. 音を鳴らすJavaScript（HTMLを増やしてもこのまま共通で使える）
-    const soundLinks = document.querySelectorAll('.play-sound');
-    soundLinks.forEach(link => {
-    link.addEventListener('click', () => {
-    const soundId = link.getAttribute('data-sound');
-    const audio = document.getElementById(soundId);
-    if (audio) {
-    audio.currentTime = 0;
-    audio.play().catch(e => console.log("Audio play blocked:", e));
-    }
-    });
-    });
+        const briefVideos = [
+            "https://socrarius-tool.com/brief/brief1.mp4",
+            "https://socrarius-tool.com/brief/brief2.mp4",
+            "https://socrarius-tool.com/brief/brief3.mp4",
+            "https://socrarius-tool.com/brief/brief4.mp4",
+            "https://socrarius-tool.com/brief/brief5.mp4"
+        ];
 
+        let lastPlayedIndex = -1; // 前回と同じ動画が連続しないための記憶
 
+        // 待機画面（brief0.png）に戻す関数
+        function resetToBriefCover() {
+            videoPlayer.pause();
+            videoPlayer.style.display = 'none';
+            videoPlayer.removeAttribute('src');
+            videoPlayer.load();
+            coverImg.style.display = 'block';
+        }
+
+        // クリックでランダム抽選＆再生開始！
+        healingBox.addEventListener('click', () => {
+            // 1. 効果音（shine）を鳴らす
+            const soundId = healingBox.getAttribute('data-sound');
+            const audio = document.getElementById(soundId);
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log("Audio play blocked:", e));
+            }
+
+            // 2. 前回と被らないようにランダムで1本選ぶ
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * briefVideos.length);
+            } while (briefVideos.length > 1 && nextIndex === lastPlayedIndex);
+            lastPlayedIndex = nextIndex;
+
+            // 3. 画像を隠して動画をセット＆再生！
+            coverImg.style.display = 'none';
+            videoPlayer.style.display = 'block';
+            videoPlayer.src = briefVideos[nextIndex];
+            videoPlayer.currentTime = 0;
+            videoPlayer.play().catch(e => {
+                console.warn("動画の再生に失敗しました:", e);
+                resetToBriefCover();
+            });
+        });
+
+        // 4. 15秒の動画が終わったら、自動で最初の brief0.png に戻る！
+        videoPlayer.addEventListener('ended', () => {
+            resetToBriefCover();
+        });
     </script>
 </body>
 </html>
