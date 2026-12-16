@@ -142,7 +142,7 @@
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            height: 110px;
+            height: 220px;
             padding: 10px 6px 4px 6px;
             background: rgba(0, 0, 0, 0.55);
             border: 1px solid rgba(0, 242, 254, 0.2);
@@ -183,7 +183,8 @@
         <img id="brief-cover-img" src="https://socrarius-tool.com/brief/brief0.png" class="sao-movie-content" alt="Take a brief moment to restore.">
         <video id="brief-video-player" class="sao-movie-content" playsinline preload="none" style="display: none;"></video>
     </div>
-
+<br>
+<br>
     <div class="section-title">DAILY REFLECT LOG (GAS SYNC)</div>
 
     <!-- 🌸 グラフ＆ステータス描写エリア -->
@@ -304,7 +305,7 @@
                         statusEl.style.color = '#ff7700';
                     } else {
                         statusEl.textContent = 'STATUS: HEALTHY';
-                        statusEl.style.color = '#00f2fe';
+                        statusEl.style.color = '#82A35B';
                     }
                 }
 
@@ -324,13 +325,13 @@
                 days.forEach(item => {
                     const heightPct = Math.round((item.count / maxVal) * 75);
                     const isOver = item.count >= OVERWORK_LIMIT;
-                    const barColor = isOver ? '#ff7700' : '#00f2fe';
+                    const barColor = isOver ? '#ff7700' : '#82A35B';
 
                     const col = document.createElement('div');
                     col.style.cssText = 'flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;';
                     col.innerHTML = `
                         <span style="font-size: 10px; color: ${barColor}; margin-bottom: 2px;">${item.count}</span>
-                        <div style="width: 100%; height: ${Math.max(heightPct, 4)}%; background: ${barColor}; box-shadow: 0 0 8px ${barColor}; border-radius: 2px 2px 0 0; transition: height 0.4s ease;"></div>
+                        <div style="width: 100%; height: ${Math.max(heightPct, 4)}%; background: ${barColor}; box-shadow: 0 0 4px ${barColor}; border-radius: 2px 2px 0 0; transition: height 0.4s ease;"></div>
                         <span style="font-size: 9px; color: rgba(224,247,255,0.7); margin-top: 4px;">${item.label}</span>
                     `;
                     chartEl.appendChild(col);
@@ -352,7 +353,20 @@
 
         const refreshBtn = document.getElementById('refresh-chart-btn');
         if (refreshBtn) {
-            refreshBtn.addEventListener('click', loadAndRenderGasChart);
+            refreshBtn.addEventListener('click', async () => {
+                const statusEl = document.getElementById('overwork-status');
+                refreshBtn.disabled = true;
+                refreshBtn.textContent = 'SYNCING...';
+                if (statusEl) {
+                    statusEl.textContent = 'STATUS: SYNCING...';
+                    statusEl.style.color = '#00f2fe';
+                }
+
+                await loadAndRenderGasChart();
+
+                refreshBtn.disabled = false;
+                refreshBtn.textContent = 'SYNC SHEET';
+            });
         }
 
         // ページを開いた時に直近7日分グラフをすぐ表示
