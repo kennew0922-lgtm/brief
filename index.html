@@ -173,7 +173,7 @@
     <div class="section-title">HEALING MAGIC</div>
 
     <!-- ✨ brief0.png 自体がボタン！クリックで brief1〜5.mp4 をランダム再生 -->
-    <div id="healing-trigger-box" class="sao-video-container" data-sound="shine">
+    <div id="healing-trigger-box" class="sao-video-container" data-sound="shine" >
         <div class="sao-corner tl"></div>
         <div class="sao-corner tr"></div>
         <div class="sao-corner bl"></div>
@@ -276,29 +276,26 @@
             }
         }
 
-        aasync function loadAndRenderGasChart() {
+        async function loadAndRenderGasChart() {
             const statusEl = document.getElementById('overwork-status');
-            const todayEl = document.getElementById('today-count');
-            const chartEl = document.getElementById('reflect-chart');
-
             if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('YOUR_GAS_WEB_APP_URL')) {
                 if (statusEl) statusEl.textContent = 'STATUS: NO URL';
                 return;
             }
-
             try {
-                const res = await fetch(GAS_WEB_APP_URL, { cache: 'no-store' });
+                const res = await fetch(GAS_WEB_APP_URL);
                 const data = await res.json();
-                console.log('GASから取得したデータ:', data);
-
                 if (!data.ok || !data.logs) {
-                    if (statusEl) statusEl.textContent = 'STATUS: BAD JSON';
+                    if (statusEl) statusEl.textContent = 'STATUS: CHECK GAS';
                     return;
                 }
 
                 const logs = data.logs;
                 const todayKey = getTodayStr();
                 const todayCount = Number(logs[todayKey] || 0);
+
+                const todayEl = document.getElementById('today-count');
+                const chartEl = document.getElementById('reflect-chart');
 
                 if (todayEl) todayEl.textContent = todayCount;
                 if (statusEl) {
@@ -321,12 +318,11 @@
                     days.push({ key, label, count: Number(logs[key] || 0) });
                 }
 
-                const maxBarPx = 70; // グラフ内の棒の最大高さ（px）
                 const maxVal = Math.max(OVERWORK_LIMIT, ...days.map(x => x.count));
                 chartEl.innerHTML = '';
 
                 days.forEach(item => {
-                    const barPx = Math.max(Math.round((item.count / maxVal) * maxBarPx), 4);
+                    const heightPct = Math.round((item.count / maxVal) * 75);
                     const isOver = item.count >= OVERWORK_LIMIT;
                     const barColor = isOver ? '#ff7700' : '#00f2fe';
 
@@ -334,7 +330,7 @@
                     col.style.cssText = 'flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;';
                     col.innerHTML = `
                         <span style="font-size: 10px; color: ${barColor}; margin-bottom: 2px;">${item.count}</span>
-                        <div style="width: 100%; height: ${barPx}px; background: ${barColor}; box-shadow: 0 0 8px ${barColor}; border-radius: 2px 2px 0 0; transition: height 0.4s ease;"></div>
+                        <div style="width: 100%; height: ${Math.max(heightPct, 4)}%; background: ${barColor}; box-shadow: 0 0 8px ${barColor}; border-radius: 2px 2px 0 0; transition: height 0.4s ease;"></div>
                         <span style="font-size: 9px; color: rgba(224,247,255,0.7); margin-top: 4px;">${item.label}</span>
                     `;
                     chartEl.appendChild(col);
@@ -342,7 +338,7 @@
             } catch (err) {
                 console.warn('GAS読み込みエラー:', err);
                 if (statusEl) {
-                    statusEl.textContent = 'STATUS: READ ERR';
+                    statusEl.textContent = 'STATUS: OFFLINE / CORS';
                     statusEl.style.color = '#ff7700';
                 }
             }
