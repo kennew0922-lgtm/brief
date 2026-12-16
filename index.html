@@ -47,8 +47,8 @@
 
         /* 🌸 魔法の切り替えボタン（ケンくん指定色） */
         .magic-btn {
-            background-color: #000;      /* 背景：黒 */
-            color: #00f2fe;             /* 文字：水色 */
+            background-color: #000;
+            color: #00f2fe;
             border: 1px solid rgba(0, 242, 254, 0.5);
             padding: 4px 12px;
             font-size: 12px;
@@ -70,61 +70,6 @@
             transform: translateY(1px);
         }
 
-        /* 🌸 ランチャーグリッド */
-        .launcher-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
-            gap: 8px; 
-            margin-bottom: 30px;
-        }
-
-        .memory-card {
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            background: rgba(255, 255, 255, 0.05);
-            transition: 0.3s;
-            display: block;
-            text-decoration: none;
-            border-radius: 4px;
-        }
-
-        .launcher-card {
-            padding: 3px; 
-            aspect-ratio: 1 / 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .memory-card:hover {
-            border-color: #00f2fe;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
-            transform: scale(1.15);
-            z-index: 10;
-        }
-
-        .launcher-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .video-frame-container {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            margin-bottom: 15px;
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.1);
-            border-radius: 2px;
-            overflow: hidden;
-            background: #000;
-        }
-
-        .video-frame-container iframe {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-        }
-
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-thumb { background: #345485; }
 
@@ -134,24 +79,22 @@
             width: 378px;
             height: 543px;
             margin: 0 auto;
-            padding: 6px; /* 内側の黒い隙間（SAOの二重枠っぽさ） */
-            background: rgba(0, 0, 0, 0.6); /* 半透明のダーク背景 */
+            padding: 6px;
+            background: rgba(0, 0, 0, 0.6);
             border: 2px solid #ff7700;
             box-shadow: 0 0 15px rgba(255, 119, 0, 0.4), inset 0 0 10px rgba(255, 119, 0, 0.3);
             border-radius: 4px;
             overflow: hidden;
             box-sizing: border-box;
-            cursor: pointer; /* ✨ ボタンとして押せるカーソル */
+            cursor: pointer;
             transition: box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
-        /* ホバー時にほんのりサイバーに光る演出 */
         .sao-video-container:hover {
             border-color: #00f2fe;
             box-shadow: 0 0 20px rgba(0, 242, 254, 0.6), inset 0 0 12px rgba(0, 242, 254, 0.3);
         }
 
-        /* 四隅の近未来UI風コーナーデコレーション */
         .sao-corner {
             position: absolute;
             width: 12px;
@@ -165,7 +108,6 @@
         .sao-corner.bl { bottom: 0; left: 0; border-right: none; border-top: none; }
         .sao-corner.br { bottom: 0; right: 0; border-left: none; border-top: none; }
 
-        /* 画像＆動画共通の表示スタイル */
         .sao-movie-content {
             display: block;
             width: 100%;
@@ -173,36 +115,43 @@
             object-fit: cover;
             position: relative;
             z-index: 1;
-            pointer-events: none; /* クリック判定は親のコンテナに任せる */
-        }
-
-        /* 左上に浮かぶUI風のステータスタグ */
-        .sao-tag {
-            position: absolute;
-            top: 10px;
-            left: 15px;
-            background: #ff7700;
-            color: #ffffff;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 10px;
-            font-weight: bold;
-            padding: 2px 6px;
-            border-radius: 2px;
-            letter-spacing: 1px;
-            z-index: 6;
-            box-shadow: 0 0 5px rgba(255, 119, 0, 0.8);
             pointer-events: none;
         }
 
-        .sao-link-box {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            transition: transform 0.3s;
+        /* 🌸 日別リフレクトグラフ枠 */
+        .reflect-log-box {
+            max-width: 378px;
+            margin: 0 auto 20px auto;
+            background: rgba(0, 10, 20, 0.78);
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            border-radius: 4px;
+            padding: 12px;
+            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+
+        .reflect-status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        #reflect-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 110px;
+            padding: 10px 6px 4px 6px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 3px;
+            gap: 6px;
         }
     </style>
 
-    <!-- 1. 音源の配置（IDをユニークにする） -->
+    <!-- 1. 音源の配置 -->
     <audio id="magic" preload="auto">
         <source src="https://socrarius-tool.com/launcher/magic22.mp3" type="audio/mp3">
     </audio>
@@ -218,7 +167,6 @@
     <audio id="shine" preload="auto">
         <source src="https://socrarius-tool.com/launcher/magic25.mp3" type="audio/mp3">
     </audio>
-
 </head>
 <body>
 
@@ -232,13 +180,23 @@
         <div class="sao-corner br"></div>
         <div class="sao-scanline"></div>
 
-        <!-- 待機時の表紙画像 -->
         <img id="brief-cover-img" src="https://socrarius-tool.com/brief/brief0.png" class="sao-movie-content" alt="Take a brief moment to restore.">
-
-        <!-- 再生用の動画プレイヤー（最初は非表示） -->
         <video id="brief-video-player" class="sao-movie-content" playsinline preload="none" style="display: none;"></video>
     </div>
-    <br>
+
+    <div class="section-title">DAILY REFLECT LOG (GAS SYNC)</div>
+
+    <!-- 🌸 グラフ＆ステータス描写エリア -->
+    <div class="reflect-log-box">
+        <div class="reflect-status-row">
+            <span>TODAY: <strong id="today-count" style="color: #00f2fe; font-size: 16px;">0</strong> 回</span>
+            <span id="overwork-status" style="color: #00f2fe;">STATUS: LOADING...</span>
+        </div>
+        <div id="reflect-chart"></div>
+        <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+            <button id="refresh-chart-btn" class="magic-btn" type="button">SYNC SHEET</button>
+        </div>
+    </div>
 
     <script>
         // 🌸 15秒ヒーリング動画ランダム再生システム（brief1.mp4 〜 brief5.mp4）
@@ -254,9 +212,8 @@
             "https://socrarius-tool.com/brief/brief5.mp4"
         ];
 
-        let lastPlayedIndex = -1; // 前回と同じ動画が連続しないための記憶
+        let lastPlayedIndex = -1;
 
-        // 待機画面（brief0.png）に戻す関数
         function resetToBriefCover() {
             videoPlayer.pause();
             videoPlayer.style.display = 'none';
@@ -265,9 +222,7 @@
             coverImg.style.display = 'block';
         }
 
-        // クリックでランダム抽選＆再生開始！
         healingBox.addEventListener('click', () => {
-            // 1. 効果音（shine）を鳴らす
             const soundId = healingBox.getAttribute('data-sound');
             const audio = document.getElementById(soundId);
             if (audio) {
@@ -275,14 +230,12 @@
                 audio.play().catch(e => console.log("Audio play blocked:", e));
             }
 
-            // 2. 前回と被らないようにランダムで1本選ぶ
             let nextIndex;
             do {
                 nextIndex = Math.floor(Math.random() * briefVideos.length);
             } while (briefVideos.length > 1 && nextIndex === lastPlayedIndex);
             lastPlayedIndex = nextIndex;
 
-            // 3. 画像を隠して動画をセット＆再生！
             coverImg.style.display = 'none';
             videoPlayer.style.display = 'block';
             videoPlayer.src = briefVideos[nextIndex];
@@ -293,15 +246,8 @@
             });
         });
 
-        // 4. 15秒の動画が終わったら、自動で最初の brief0.png に戻る！
-        videoPlayer.addEventListener('ended', () => {
-            sendReflectToGas();//🌸アミちゃんの追加でグラフ化？
-            resetToBriefCover();
-
-
-            // 🌸吟遊魔導士さんの追加魔法
-            // 🌸 ステップ4：GAS連携で日別リフレクト回数を記録＆グラフ描画
-        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxUis8_dXYFXJjeoBofWZYcUbf67dqUJO4SmO1xKZFHo46o0XCTrlP295mVbZ2WfPQWmw/exec';//💫ここに自分のデプロイURL
+        // 🌸 吟遊魔導士さんのGAS連携魔法
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxUis8_dXYFXJjeoBofWZYcUbf67dqUJO4SmO1xKZFHo46o0XCTrlP295mVbZ2WfPQWmw/exec';
         const OVERWORK_LIMIT = 5;
 
         function getTodayStr() {
@@ -312,40 +258,43 @@
             return `${y}-${m}-${d}`;
         }
 
-        // 1. GASに「今日の分を1回追加して！」と送る
         async function sendReflectToGas() {
-            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('https://script.google.com/macros/s/AKfycbxUis8_dXYFXJjeoBofWZYcUbf67dqUJO4SmO1xKZFHo46o0XCTrlP295mVbZ2WfPQWmw/exec')) {//💫ここに自分のデプロイURL
-                console.warn('GASのURLがまだ設定されていません');
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('YOUR_GAS_WEB_APP_URL')) {
+                console.warn('GASのURLが設定されていません');
                 return;
             }
             try {
                 await fetch(GAS_WEB_APP_URL, {
                     method: 'POST',
-                    mode: 'no-cors', // GASのWebアプリPOSTでよく使うおまじない
+                    mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ date: getTodayStr() })
                 });
-                // 反映に少しラグがあることがあるので、少し待ってから最新データを読み込む
-                setTimeout(loadAndRenderGasChart, 800);
+                setTimeout(loadAndRenderGasChart, 1000);
             } catch (err) {
                 console.warn('GAS送信エラー:', err);
             }
         }
 
-        // 2. GASから全ログ（doGet）をもらって、直近7日分をグラフにする
         async function loadAndRenderGasChart() {
-            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('https://script.google.com/macros/s/AKfycbxUis8_dXYFXJjeoBofWZYcUbf67dqUJO4SmO1xKZFHo46o0XCTrlP295mVbZ2WfPQWmw/exec')) return;//💫ここに自分のデプロイURL
+            const statusEl = document.getElementById('overwork-status');
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('YOUR_GAS_WEB_APP_URL')) {
+                if (statusEl) statusEl.textContent = 'STATUS: NO URL';
+                return;
+            }
             try {
                 const res = await fetch(GAS_WEB_APP_URL);
                 const data = await res.json();
-                if (!data.ok || !data.logs) return;
+                if (!data.ok || !data.logs) {
+                    if (statusEl) statusEl.textContent = 'STATUS: CHECK GAS';
+                    return;
+                }
 
                 const logs = data.logs;
                 const todayKey = getTodayStr();
                 const todayCount = Number(logs[todayKey] || 0);
 
                 const todayEl = document.getElementById('today-count');
-                const statusEl = document.getElementById('overwork-status');
                 const chartEl = document.getElementById('reflect-chart');
 
                 if (todayEl) todayEl.textContent = todayCount;
@@ -388,13 +337,26 @@
                 });
             } catch (err) {
                 console.warn('GAS読み込みエラー:', err);
+                if (statusEl) {
+                    statusEl.textContent = 'STATUS: OFFLINE / CORS';
+                    statusEl.style.color = '#ff7700';
+                }
             }
         }
 
-        // ページ開いた時に直近グラフを表示
-        loadAndRenderGasChart();
-
+        // 15秒動画が終わったら、GASに記録して brief0.png に戻る！
+        videoPlayer.addEventListener('ended', () => {
+            sendReflectToGas();
+            resetToBriefCover();
         });
+
+        const refreshBtn = document.getElementById('refresh-chart-btn');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', loadAndRenderGasChart);
+        }
+
+        // ページを開いた時に直近7日分グラフをすぐ表示
+        loadAndRenderGasChart();
     </script>
 </body>
 </html>
